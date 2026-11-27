@@ -1,0 +1,23 @@
+[
+  {
+    "account_number": "1234567890",
+    "consumer_name": "Demo Consumer A",
+    "amount": 640,
+    "due_date": "15 December",
+    "status": "Unpaid"
+  },
+  {
+    "account_number": "20481635207",
+    "consumer_name": "Demo Consumer B",
+    "amount": 1250,
+    "due_date": "20 December",
+    "status": "Unpaid"
+  },
+  {
+    "account_number": "300012345678",
+    "consumer_name": "Demo Consumer C",
+    "amount": 380,
+    "due_date": "10 December",
+    "status": "Unpaid"
+  }
+]

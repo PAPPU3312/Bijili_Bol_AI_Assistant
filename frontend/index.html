@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Bijli Bol is a voice-first electricity bill payment demonstration.">
+  <title>Bijli Bol | बोलिए, बिल भरिए</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Bijli Bol home">
+      <span class="brand-mark">⚡</span>
+      <span>Bijli <strong>Bol</strong><small>बोलिए, बिल भरिए</small></span>
+    </a>
+    <span class="demo-tag">DEMO PROTOTYPE</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">SIMPLE. VOICE-FIRST. ACCESSIBLE.</p>
+      <h1 data-i18n="headline">Pay your electricity bill by speaking.</h1>
+      <p class="intro-copy" data-i18n="subheadline">No need to type a long account number. Just speak, verify and continue.</p>
+      <div class="language-row">
+        <label for="language" data-i18n="languageLabel">Choose language</label>
+        <select id="language">
+          <option value="hi-IN">हिन्दी</option>
+          <option value="en-IN">English</option>
+          <option value="bhojpuri">भोजपुरी (Hindi speech support)</option>
+          <option value="mr-IN">मराठी</option>
+          <option value="te-IN">తెలుగు</option>
+          <option value="ta-IN">தமிழ்</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="app-card" aria-labelledby="voice-title">
+      <div class="card-heading">
+        <div>
+          <p class="step-label" data-i18n="stepOne">STEP 1</p>
+          <h2 id="voice-title" data-i18n="voiceTitle">Tell us your account number</h2>
+        </div>
+        <span class="mic-symbol" aria-hidden="true">🎙️</span>
+      </div>
+
+      <p class="helper" data-i18n="voiceHelp">Tap the microphone and say your 10–12 digit electricity account number.</p>
+      <button id="micButton" class="mic-button" type="button">
+        <span aria-hidden="true">🎤</span>
+        <span id="micLabel" data-i18n="startSpeaking">Start speaking</span>
+      </button>
+      <p id="voiceStatus" class="status-line" role="status" aria-live="polite" data-i18n="micReady">Microphone is ready when you are.</p>
+
+      <div class="or-divider"><span data-i18n="or">OR</span></div>
+      <label class="field-label" for="accountInput" data-i18n="accountLabel">Enter account number</label>
+      <div class="input-row">
+        <input id="accountInput" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="e.g. 1234567890">
+        <button id="findBillButton" class="primary-button" type="button" data-i18n="findBill">Find bill</button>
+      </div>
+      <p class="privacy-note" data-i18n="privacy">Your microphone audio is processed by your browser in this prototype; it is not uploaded to our server.</p>
+    </section>
+
+    <section id="billSection" class="app-card hidden" aria-labelledby="billTitle">
+      <p class="step-label" data-i18n="stepTwo">STEP 2</p>
+      <h2 id="billTitle" data-i18n="billTitle">Your electricity bill</h2>
+      <div class="bill-details">
+        <div><span data-i18n="consumer">Consumer</span><strong id="consumerName">—</strong></div>
+        <div><span data-i18n="account">Account number</span><strong id="billAccount">—</strong></div>
+        <div><span data-i18n="dueDate">Due date</span><strong id="billDue">—</strong></div>
+        <div class="amount-row"><span data-i18n="amountDue">Amount due</span><strong id="billAmount">₹0</strong></div>
+      </div>
+      <p id="readback" class="readback" aria-live="polite"></p>
+      <p class="helper" data-i18n="confirmHelp">Check the account number and amount carefully before continuing.</p>
+      <button id="continueButton" class="primary-button full-width" type="button" data-i18n="continuePayment">Continue to demo payment</button>
+    </section>
+
+    <section id="paymentSection" class="app-card hidden" aria-labelledby="paymentTitle">
+      <p class="step-label" data-i18n="stepThree">STEP 3</p>
+      <h2 id="paymentTitle" data-i18n="paymentTitle">Confirm demo payment</h2>
+      <p class="helper" data-i18n="pinHelp">Enter the 4-digit demo PIN to simulate payment.</p>
+      <label class="field-label" for="pinInput" data-i18n="pinLabel">Demo PIN</label>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+      <button id="payButton" class="primary-button full-width" type="button" data-i18n="payNow">Simulate payment</button>
+    </section>
+
+    <section id="receiptSection" class="app-card receipt hidden" aria-labelledby="receiptTitle">
+      <div class="success-icon">✓</div>
+      <h2 id="receiptTitle" data-i18n="receiptTitle">Demo payment successful</h2>
+      <p id="receiptMessage" class="helper"></p>
+      <div id="receiptDetails" class="bill-details"></div>
+      <button id="restartButton" class="secondary-button full-width" type="button" data-i18n="startAgain">Start again</button>
+    </section>
+
+    <p id="appMessage" class="app-message" role="alert" aria-live="assertive"></p>
+  </main>
+
+  <footer class="footer">
+    <strong>Bijli Bol</strong> · <span data-i18n="footer">A hackathon prototype for accessible civic services.</span>
+    <p data-i18n="disclaimer">Demo only: mock bills and simulated payments. No real electricity bill is paid and no money is transferred.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/config.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
