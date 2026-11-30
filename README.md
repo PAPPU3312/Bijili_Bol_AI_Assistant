@@ -1,54 +1,30 @@
+
 # Bijli Bol
 
-Bijli Bol is a voice-first electricity bill payment **demonstration prototype** for users who may find long account numbers difficult to type.
+Bijli Bol is a voice-first electricity bill lookup and payment demonstration prototype designed to make electricity services easier to access through voice interaction.
 
-## Current scope
+## Features
 
-- Browser-based speech recognition and speech synthesis.
-- Hindi and English interface options; Bhojpuri is currently routed through Hindi speech recognition.
-- Flask REST API for mock bill lookup and simulated payment.
-- JSON file containing three demo accounts.
-- Demo PIN: `1234`.
-- No real electricity provider, UPI, SMS, or payment gateway integration.
+- Voice-based account number input using browser speech recognition.
+- Multilingual interface: Hindi, English, Bhojpuri, Marathi, Telugu and Tamil.
+- Speech synthesis for voice responses.
+- Electricity bill lookup through a Flask REST API.
+- Simulated bill payment with a demo PIN.
+- Payment receipt generation.
+- JSON-based demo account storage.
+- Docker support for containerized execution.
 
-**Safety note:** This prototype does not pay a real bill and does not transfer money. Always verify the account number and amount shown on screen before continuing.
+**Language note:** Bhojpuri speech recognition currently uses the Hindi recognition locale.
 
-## Requirements
+## Technology Stack
 
-- Python 3.10 or newer
-- Google Chrome recommended for browser speech recognition
-- Microphone permission
-- Internet connection may be required by the browser's speech recognition implementation
+- Frontend: HTML, CSS, JavaScript
+- Voice: Web Speech API
+- Backend: Python, Flask
+- Data storage: JSON
+- Containerization: Docker
 
-## Run locally (Windows PowerShell)
-
-```powershell
-cd bijli-bol
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python backend/app.py
-```
-
-Open http://127.0.0.1:5000 in Chrome.
-
-If PowerShell blocks activation, run the Python executable directly:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe backend/app.py
-```
-
-## Run locally (Linux/macOS)
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python backend/app.py
-```
-
-## Demo accounts
+## Demo Credentials
 
 | Account number | Amount | Due date |
 |---|---:|---|
@@ -58,17 +34,87 @@ python backend/app.py
 
 Demo PIN: `1234`
 
-## API endpoints
+## Run Locally
 
-- `GET /api/health` — application health check
-- `POST /api/bill` — JSON body: `{"account_number":"1234567890"}`
-- `POST /api/pay` — JSON body: `{"account_number":"1234567890","pin":"1234"}`
+Requirements:
+- Python 3.10+
+- Google Chrome recommended
+- Microphone permission
 
-## Important limitations
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python backend/app.py
+```
 
-- Speech recognition availability and accuracy depend on the browser, device, network, language and accent.
-- Bhojpuri currently uses the Hindi recognition locale; it is not a dedicated Bhojpuri speech model.
-- The 10-second reminder is only a demonstration.
-- The demo PIN is not a real security mechanism.
-- Payment receipts are generated for demonstration and are not proof of an actual payment.
-- Do not expose this development server publicly. Before production, add authentication, rate limiting, CSRF protections where applicable, secure secrets management, persistent transaction handling, HTTPS, monitoring and a real authorized payment-provider integration.
+Open http://127.0.0.1:5000
+
+## Run with Docker
+
+Build the image:
+
+```bash
+docker build -t bijli-bol:v1 .
+```
+
+Start the container:
+
+```bash
+docker run -d --name bijli-bol-container -p 5000:5000 bijli-bol:v1
+```
+
+Open http://localhost:5000
+
+Check application health:
+
+```bash
+curl http://localhost:5000/api/health
+```
+
+Stop the container:
+
+```bash
+docker stop bijli-bol-container
+```
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Health check |
+| POST | `/api/bill` | Retrieve demo bill |
+| POST | `/api/pay` | Simulate payment |
+
+## Important Disclaimer
+
+Bijli Bol is a demonstration prototype.
+
+- No real electricity provider is connected.
+- No actual UPI or payment gateway is integrated.
+- No real money is transferred.
+- Demo credentials are not real customer credentials.
+- Payment receipts are not proof of actual payment.
+
+Do not use this prototype for real financial transactions.
+
+## Project Architecture
+
+```text
+User
+  |
+  v
+HTML / CSS / JavaScript Frontend
+  |
+  | Web Speech API
+  v
+Flask REST API
+  |
+  v
+JSON Demo Account Storage
+  |
+  v
+Bill Lookup / Simulated Payment
+  |
+  v
+Response displayed to User
